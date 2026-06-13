@@ -12,11 +12,16 @@ import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
+  const [mounted, setMounted] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -41,7 +46,7 @@ export function Navbar() {
       >
         <div className="container mx-auto px-4 md:px-8 flex items-center justify-between">
           {/* Logo */}
-          <Logo variant="full" theme="auto" priority onMedia={!isScrolled} />
+          <Logo variant="full" theme="auto" onMedia={!isScrolled} />
 
           {/* Desktop Navigation */}
           <nav className="hidden xl:flex items-center gap-6">
@@ -77,13 +82,15 @@ export function Navbar() {
             </button>
 
             {/* Dark Mode Toggle */}
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-full hover:bg-[var(--surface-hover)] text-[var(--fg)] transition-all cursor-pointer"
-              aria-label="Toggle theme"
-            >
-              {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
-            </button>
+            {mounted && (
+              <button
+                onClick={toggleTheme}
+                className="p-2 rounded-full hover:bg-[var(--surface-hover)] text-[var(--fg)] transition-all cursor-pointer"
+                aria-label="Toggle theme"
+              >
+                {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
+              </button>
+            )}
 
             {/* Hamburger */}
             <button

@@ -35,7 +35,7 @@ export default function MenuPage() {
               onClick={() => setActiveCategory("all")}
               className={`px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
                 activeCategory === "all"
-                  ? "bg-[var(--color-caramel)] text-white shadow-md"
+                  ? "bg-[var(--color-caramel)] dark:text-white text-neutral-900 shadow-md"
                   : "bg-[var(--surface)] text-[var(--fg)] border border-[var(--border-color)] hover:bg-[var(--surface-hover)]"
               }`}
             >
@@ -47,7 +47,7 @@ export default function MenuPage() {
                 onClick={() => setActiveCategory(cat.id)}
                 className={`px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
                   activeCategory === cat.id
-                    ? "bg-[var(--color-caramel)] text-white shadow-md"
+                    ? "bg-[var(--color-caramel)] dark:text-white text-neutral-900 shadow-md"
                     : "bg-[var(--surface)] text-[var(--fg)] border border-[var(--border-color)] hover:bg-[var(--surface-hover)]"
                 }`}
               >

@@ -128,7 +128,7 @@ export default function ContactPage() {
                   <div className="flex items-center gap-3 bg-emerald-950/40 border border-emerald-900/40 rounded-2xl p-5 text-emerald-400">
                     <CheckCircle2 size={24} className="flex-shrink-0" />
                     <div>
-                      <h4 className="font-heading font-semibold text-sm mb-1 text-white">Message Sent!</h4>
+                      <h4 className="font-heading font-semibold text-sm mb-1 dark:text-white text-neutral-900">Message Sent!</h4>
                       <p className="text-xs text-emerald-400/80">Thank you for contacting Velvet Roast. We will review your message and reply within 24 hours.</p>
                     </div>
                   </div>

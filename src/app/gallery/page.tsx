@@ -18,12 +18,13 @@ export default function GalleryPage() {
     { id: "interior", label: "Interior" },
     { id: "drinks", label: "Drinks" },
     { id: "food", label: "Bakery & Food" },
-    { id: "barista", label: "Brewing Process" }
+    { id: "barista", label: "Brewing Process" },
   ];
 
-  const filteredImages = activeCategory === "all"
-    ? galleryImages
-    : galleryImages.filter(img => img.category === activeCategory);
+  const filteredImages =
+    activeCategory === "all"
+      ? galleryImages
+      : galleryImages.filter((img) => img.category === activeCategory);
 
   return (
     <PageTransition>
@@ -43,10 +44,10 @@ export default function GalleryPage() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+                className={`px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
                   activeCategory === cat.id
-                    ? "bg-[var(--color-caramel)] text-[var(--button-primary-fg)] shadow-md"
-                    : "bg-[var(--surface)] text-[var(--fg)] border border-[var(--border-color)] hover:bg-[var(--surface-hover)]"
+                    ? "!bg-[var(--color-caramel)] !text-black shadow-lg"
+                    : "bg-transparent text-[var(--fg)] border border-transparent hover:text-[var(--color-caramel)]"
                 }`}
               >
                 {cat.label}
@@ -55,10 +56,7 @@ export default function GalleryPage() {
           </div>
 
           {/* Masonry Columns */}
-          <motion.div
-            layout
-            className="masonry-grid"
-          >
+          <motion.div layout className="masonry-grid">
             <AnimatePresence mode="popLayout">
               {filteredImages.map((img) => (
                 <motion.div
@@ -71,7 +69,10 @@ export default function GalleryPage() {
                   onClick={() => setLightboxImage(img.src)}
                   className="group relative overflow-hidden rounded-2xl bg-[var(--panel-dark)] border border-[var(--border-color)] cursor-pointer shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] transition-all duration-300"
                 >
-                  <div className="relative w-full" style={{ aspectRatio: `${img.width} / ${img.height}` }}>
+                  <div
+                    className="relative w-full"
+                    style={{ aspectRatio: `${img.width} / ${img.height}` }}
+                  >
                     <ResponsiveImage
                       src={img.src}
                       alt={img.alt}
@@ -80,7 +81,7 @@ export default function GalleryPage() {
                       className="transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   </div>
-                  
+
                   {/* Hover Overlay */}
                   <div className="absolute inset-0 bg-[var(--scrim-strong)] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                     <div className="p-3 rounded-full bg-[var(--on-media-bg)] text-[var(--on-media)] border border-[var(--on-media-border)] backdrop-blur-sm transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
@@ -106,7 +107,7 @@ export default function GalleryPage() {
               onClick={() => setLightboxImage(null)}
               className="absolute inset-0 bg-[var(--scrim-strong)] backdrop-blur-sm"
             />
-            
+
             {/* Expanded Image container */}
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
@@ -121,7 +122,7 @@ export default function GalleryPage() {
               >
                 <X size={20} />
               </button>
-              
+
               <div className="relative w-full h-[75vh]">
                 <ResponsiveImage
                   src={lightboxImage}

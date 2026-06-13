@@ -58,7 +58,7 @@ export function FeaturedDrinks() {
           label="Our Favorites"
         />
 
-        <StaggerChildren className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <StaggerChildren className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12">
           {featuredDrinksList.map((drink, index) => (
             <FadeUp key={index} y={30} className="group h-full">
               <div className="flex flex-col h-full rounded-3xl border border-[var(--border-color)] bg-[var(--surface)] overflow-hidden shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] transition-all duration-500 group-hover:-translate-y-2">
@@ -74,7 +74,7 @@ export function FeaturedDrinks() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   
                   {/* Tag */}
-                  <span className="absolute top-4 left-4 bg-[var(--color-caramel)] text-white text-[10px] font-semibold uppercase tracking-widest px-3 py-1 rounded-full border border-white/10 shadow-md">
+                  <span className="absolute top-4 left-4 bg-[var(--color-caramel)] dark:text-white text-neutral-900 text-[10px] font-semibold uppercase tracking-widest px-3 py-1 rounded-full border border-white/10 dark:border-white/10 border-neutral-900/10 shadow-md">
                     {drink.tag}
                   </span>
                 </div>

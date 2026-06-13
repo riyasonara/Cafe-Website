@@ -3,7 +3,9 @@
 import React from "react";
 import { motion, AnimatePresence } from "motion/react";
 import type { Variants } from "motion/react";
-import { X, ExternalLink } from "lucide-react";
+import { X } from "lucide-react";
+import { FaInstagram, FaFacebookF, FaLinkedinIn } from "react-icons/fa";
+import { FaXTwitter, FaYoutube } from "react-icons/fa6";
 import Link from "next/link";
 import { NAV_LINKS, SOCIAL_LINKS } from "@/lib/constants";
 import { CAFE_LOCATION } from "@/config/location";
@@ -69,9 +71,18 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           >
             {/* Header */}
             <div className="flex items-center justify-between">
-              <div onClick={onClose}>
+              <div
+                onClick={onClose}
+                className="flex items-center gap-3 cursor-pointer"
+              >
                 <Logo variant="mark" theme="dark" href="/" />
+
+                <div className="font-heading text-xl font-bold">
+                  <span className="text-white">Velvet </span>
+                  <span className="text-[var(--color-caramel)]">Roast</span>
+                </div>
               </div>
+
               <button
                 onClick={onClose}
                 className="p-2.5 rounded-full bg-[var(--on-media-bg)] border border-[var(--on-media-border)] text-[var(--on-media)] hover:bg-[var(--on-media-hover-bg)] transition-all cursor-pointer"
@@ -82,13 +93,13 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             </div>
 
             {/* Nav list */}
-            <nav className="flex flex-col gap-5 overflow-y-auto my-8 max-h-[60vh] pr-2">
+            <nav className="flex flex-col space-y-6 overflow-y-auto my-8 max-h-[60vh] pr-2">
               {NAV_LINKS.map((link) => (
                 <motion.div key={link.href} variants={itemVariants}>
                   <Link
                     href={link.href}
                     onClick={onClose}
-                    className="font-heading font-bold text-3xl md:text-4xl text-[var(--on-media)] hover:text-[var(--color-caramel)] transition-colors inline-block"
+                    className="font-heading font-bold text-base md:text-l text-[var(--on-media)] hover:text-[var(--color-caramel)] transition-colors inline-block"
                   >
                     {link.label}
                   </Link>
@@ -105,43 +116,54 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 <span>{CAFE_LOCATION.address}</span>
                 <span>{CAFE_LOCATION.email}</span>
               </div>
-              
+
               <div className="flex items-center gap-4">
                 <a
                   href={SOCIAL_LINKS.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-[var(--on-media-bg)] text-[var(--on-media)] hover:bg-[var(--brand)] hover:text-[var(--button-primary-fg)] transition-colors"
+                  className="p-2.5 rounded-full bg-[var(--on-media-bg)] text-[var(--on-media)] hover:bg-[var(--brand)] hover:text-[var(--button-primary-fg)] transition-all hover:scale-110"
                   aria-label="Instagram"
                 >
-                  <ExternalLink size={18} />
+                  <FaInstagram size={18} />
                 </a>
+
                 <a
                   href={SOCIAL_LINKS.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-[var(--on-media-bg)] text-[var(--on-media)] hover:bg-[var(--brand)] hover:text-[var(--button-primary-fg)] transition-colors"
+                  className="p-2.5 rounded-full bg-[var(--on-media-bg)] text-[var(--on-media)] hover:bg-[var(--brand)] hover:text-[var(--button-primary-fg)] transition-all hover:scale-110"
                   aria-label="Facebook"
                 >
-                  <ExternalLink size={18} />
+                  <FaFacebookF size={18} />
                 </a>
                 <a
                   href={SOCIAL_LINKS.twitter}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-[var(--on-media-bg)] text-[var(--on-media)] hover:bg-[var(--brand)] hover:text-[var(--button-primary-fg)] transition-colors"
+                  className="p-2.5 rounded-full bg-[var(--on-media-bg)] text-[var(--on-media)] hover:bg-[var(--brand)] hover:text-[var(--button-primary-fg)] transition-all hover:scale-110"
                   aria-label="Twitter"
                 >
-                  <ExternalLink size={18} />
+                  <FaXTwitter size={18} />
                 </a>
+                <a
+                  href={SOCIAL_LINKS.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2.5 rounded-full bg-[var(--on-media-bg)] text-[var(--on-media)] hover:bg-[var(--brand)] hover:text-[var(--button-primary-fg)] transition-all hover:scale-110"
+                  aria-label="Youtube"
+                >
+                  <FaYoutube size={18} />
+                </a>
+
                 <a
                   href={SOCIAL_LINKS.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-[var(--on-media-bg)] text-[var(--on-media)] hover:bg-[var(--brand)] hover:text-[var(--button-primary-fg)] transition-colors"
+                  className="p-2.5 rounded-full bg-[var(--on-media-bg)] text-[var(--on-media)] hover:bg-[var(--brand)] hover:text-[var(--button-primary-fg)] transition-all hover:scale-110"
                   aria-label="LinkedIn"
                 >
-                  <ExternalLink size={18} />
+                  <FaLinkedinIn size={18} />
                 </a>
               </div>
             </motion.div>

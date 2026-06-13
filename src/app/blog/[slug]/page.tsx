@@ -63,10 +63,10 @@ export default async function BlogPostPage({ params }: PageProps) {
         <div className="absolute inset-0 bg-gradient-to-t from-[#0f0a07] via-transparent to-black/30" />
         
         {/* Banner Details */}
-        <div className="container mx-auto max-w-4xl px-4 md:px-8 pb-10 relative z-10 text-white flex flex-col gap-4">
+        <div className="container mx-auto max-w-4xl px-4 md:px-8 pb-10 relative z-10 dark:text-white text-neutral-900 flex flex-col gap-4">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-caramel)] hover:text-white transition-colors mb-2 w-fit"
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-caramel)] hover:text-white dark:hover:text-white hover:text-neutral-900 transition-colors mb-2 w-fit"
           >
             <ArrowLeft size={14} />
             Back to Blog
@@ -82,7 +82,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             {post.title}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-6 text-xs text-white/70 mt-2">
+          <div className="flex flex-wrap items-center gap-6 text-xs dark:text-white/70 text-neutral-900/70 mt-2">
             <div className="flex items-center gap-1.5">
               <CalendarDays size={14} className="text-[var(--color-caramel)]" />
               <span>{formatDate(post.date)}</span>
@@ -124,16 +124,16 @@ export default async function BlogPostPage({ params }: PageProps) {
               <div className="flex flex-col gap-3">
                 <span className="text-xs text-[var(--muted-color)] font-semibold uppercase tracking-wider">Share Article</span>
                 <div className="flex items-center gap-2">
-                  <button className="p-2.5 rounded-full border border-[var(--border-color)] bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--color-caramel)] hover:text-white transition-colors cursor-pointer shadow-sm">
+                  <button className="p-2.5 rounded-full border border-[var(--border-color)] bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--color-caramel)] dark:hover:text-white hover:text-neutral-900 transition-colors cursor-pointer shadow-sm">
                     <ExternalLink size={16} />
                   </button>
-                  <button className="p-2.5 rounded-full border border-[var(--border-color)] bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--color-caramel)] hover:text-white transition-colors cursor-pointer shadow-sm">
+                  <button className="p-2.5 rounded-full border border-[var(--border-color)] bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--color-caramel)] dark:hover:text-white hover:text-neutral-900 transition-colors cursor-pointer shadow-sm">
                     <X size={16} />
                   </button>
-                  <button className="p-2.5 rounded-full border border-[var(--border-color)] bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--color-caramel)] hover:text-white transition-colors cursor-pointer shadow-sm">
+                  <button className="p-2.5 rounded-full border border-[var(--border-color)] bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--color-caramel)] dark:hover:text-white hover:text-neutral-900 transition-colors cursor-pointer shadow-sm">
                     <ExternalLink size={16} />
                   </button>
-                  <button className="p-2.5 rounded-full border border-[var(--border-color)] bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--color-caramel)] hover:text-white transition-colors cursor-pointer shadow-sm">
+                  <button className="p-2.5 rounded-full border border-[var(--border-color)] bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--color-caramel)] dark:hover:text-white hover:text-neutral-900 transition-colors cursor-pointer shadow-sm">
                     <LinkIcon size={16} />
                   </button>
                 </div>

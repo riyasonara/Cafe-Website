@@ -39,7 +39,7 @@ export function TeamMembers() {
                         href={member.social.instagram}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2.5 rounded-full bg-white/10 text-white hover:bg-[var(--color-caramel)] border border-white/15 transition-all"
+                        className="p-2.5 rounded-full bg-white/10 dark:text-white text-neutral-900 hover:bg-[var(--color-caramel)] border border-white/15 dark:border-white/15 border-neutral-900/15 transition-all"
                         aria-label="Instagram"
                       >
                         <ExternalLink size={16} />
@@ -50,7 +50,7 @@ export function TeamMembers() {
                         href={member.social.linkedin}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2.5 rounded-full bg-white/10 text-white hover:bg-[var(--color-caramel)] border border-white/15 transition-all"
+                        className="p-2.5 rounded-full bg-white/10 dark:text-white text-neutral-900 hover:bg-[var(--color-caramel)] border border-white/15 dark:border-white/15 border-neutral-900/15 transition-all"
                         aria-label="LinkedIn"
                       >
                         <ExternalLink size={16} />
@@ -61,7 +61,7 @@ export function TeamMembers() {
                         href={member.social.twitter}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2.5 rounded-full bg-white/10 text-white hover:bg-[var(--color-caramel)] border border-white/15 transition-all"
+                        className="p-2.5 rounded-full bg-white/10 dark:text-white text-neutral-900 hover:bg-[var(--color-caramel)] border border-white/15 dark:border-white/15 border-neutral-900/15 transition-all"
                         aria-label="Twitter"
                       >
                         <ExternalLink size={16} />

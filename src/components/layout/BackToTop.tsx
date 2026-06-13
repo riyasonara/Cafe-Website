@@ -33,7 +33,7 @@ export function BackToTop() {
           exit={{ opacity: 0, scale: 0.5, y: 20 }}
           whileHover={{ scale: 1.1, backgroundColor: "var(--color-gold)" }}
           whileTap={{ scale: 0.9 }}
-          className="fixed bottom-8 right-8 z-50 p-3.5 rounded-full bg-[var(--color-caramel)] text-white shadow-lg cursor-pointer flex items-center justify-center border border-white/10"
+          className="fixed bottom-8 right-8 z-50 p-3.5 rounded-full bg-[var(--color-caramel)] dark:text-white text-neutral-900 shadow-lg cursor-pointer flex items-center justify-center border border-white/10 dark:border-white/10 border-neutral-900/10"
           aria-label="Back to Top"
         >
           <ArrowUp size={20} />
